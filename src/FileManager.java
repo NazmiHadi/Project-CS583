@@ -1,19 +1,17 @@
-
-import java.util.ArrayList;
 import java.nio.file.Paths;
 import java.util.Scanner;
 
 public class FileManager {
-    private ArrayList<String> inputs;
+    private List inputs;
     String fileName;
     
     
     public FileManager(String fileName) {
-        this.inputs = new ArrayList<>();
+        this.inputs = new List();
         this.fileName = fileName;
     }
     
-    public ArrayList<String> readFile(){
+    public List readFile(){
         //to make sure no duplicates
         inputs.clear();
         

@@ -1,0 +1,13 @@
+#BlueJ class context
+#Mon Dec 14 15:32:15 MYT 2026
+comment0.target=UserList
+comment1.target=UserList()
+comment2.params=input
+comment2.target=void add(User)
+comment3.target=void grow()
+comment4.target=void clear()
+comment5.target=void print()
+comment6.target=int length()
+comment7.params=i
+comment7.target=User get(int)
+numComments=8

@@ -1,0 +1,29 @@
+[33mcommit 9540ffd472dc3191018b288562ff263fe833d9e2[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Nazmi Hadi <itsnamipuff@gmail.com>
+Date:   Mon Dec 14 13:29:37 2026 +0800
+
+    cleanup
+
+[33mcommit 809eca32b5bbc347d08f35e36e284dedf820aa99[m
+Author: Nazmi Hadi <itsnamipuff@gmail.com>
+Date:   Mon Dec 14 13:20:53 2026 +0800
+
+    cleanup
+
+[33mcommit a599b78e0c583459e1562828da3274b1010fd6db[m
+Author: Nazmi Hadi <itsnamipuff@gmail.com>
+Date:   Mon Dec 14 13:14:52 2026 +0800
+
+    cleanup
+
+[33mcommit 4a308146a2ac4932932c00d25d9a904789c9129d[m
+Author: Nazmi Hadi <itsnamipuff@gmail.com>
+Date:   Mon Dec 14 13:07:43 2026 +0800
+
+    Added a way to read users from user.txt
+
+[33mcommit 36cfdb3ef1526f7a4b4e8acaf4e2c8fe0072f13f[m
+Author: Nazmi Hadi <itsnamipuff@gmail.com>
+Date:   Mon Dec 14 12:26:13 2026 +0800
+
+    Batman
