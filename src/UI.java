@@ -1,12 +1,12 @@
 
 public class UI {
-    private ExampleLoginUI loginUI;
+    private LoginPage loginUI;
     private ExampleHomepageUI homepageUI;
     
     private String userFilePath = "../input_file/users.txt";
     
     public UI(){
-        this.loginUI = new ExampleLoginUI(this, userFilePath);
+        this.loginUI = new LoginPage(this, userFilePath);
     }
     
     public void showLogin() {
