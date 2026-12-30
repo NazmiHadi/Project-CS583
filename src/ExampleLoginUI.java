@@ -3,7 +3,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.*;
 import java.awt.*;
 
-public class LoginUI extends JFrame implements ActionListener{
+public class ExampleLoginUI extends JFrame implements ActionListener{
 
     private JTextField usernameField;
     private JPasswordField passwordField;
@@ -13,7 +13,7 @@ public class LoginUI extends JFrame implements ActionListener{
     private UI ui;
     String userFilePath;
 
-    public LoginUI(UI ui, String userFilePath) {
+    public ExampleLoginUI(UI ui, String userFilePath) {
         this.ui = ui;
         this.userFilePath = userFilePath;
         
