@@ -11,9 +11,11 @@ public class LoginUI extends JFrame implements ActionListener{
     private JButton clearButton;
     
     private UI ui;
+    String userFilePath;
 
-    public LoginUI(UI ui) {
+    public LoginUI(UI ui, String userFilePath) {
         this.ui = ui;
+        this.userFilePath = userFilePath;
         
         // Frame settings
         setTitle("Login Page");
@@ -76,7 +78,7 @@ public class LoginUI extends JFrame implements ActionListener{
 
     // Login validation
     private void login() {
-        UserFileManager userFile = new UserFileManager("../input_file/users.txt");
+        UserFileManager userFile = new UserFileManager(userFilePath);
         UserList users = userFile.getUsers();
         
         String username = usernameField.getText();
