@@ -8,7 +8,7 @@ public class LoginUI extends JFrame implements ActionListener{
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JButton loginButton;
-    private JButton clearButton;
+    private JButton registerButton;
     
     private UI ui;
     String userFilePath;
@@ -60,39 +60,82 @@ public class LoginUI extends JFrame implements ActionListener{
 
         // Buttons
         loginButton = new JButton("Login");
-        clearButton = new JButton("Clear");
+        registerButton = new JButton("Register");
 
         gbc.gridy = 3;
         gbc.gridx = 0;
         panel.add(loginButton, gbc);
 
         gbc.gridx = 1;
-        panel.add(clearButton, gbc);
+        panel.add(registerButton, gbc);
 
         loginButton.addActionListener(this);
-        clearButton.addActionListener(this);
+        registerButton.addActionListener(this);
 
         add(panel);
         setVisible(true);
     }
-
-    // Login validation
-    private void login() {
+    
+    private UserList getUsers() {
         UserFileManager userFile = new UserFileManager(userFilePath);
-        UserList users = userFile.getUsers();
-        
-        String username = usernameField.getText();
-        String password = new String(passwordField.getPassword());
-        
-        boolean notLoggedIn = true;
+        return userFile.getUsers();
+    }
+    
+    private boolean userExist(String username, String password) {
+        UserList users = getUsers();
         
         for(int i = 0; i < users.length(); i++) {
             if (username.equals(users.get(i).getName()) && password.equals(users.get(i).getPassword())) {
-                ui.showHomepage();
-                return;
+                return true;
             } 
+        } 
+        return false;
+    }
+    
+    private boolean usernameExist(String username) {
+        UserList users = getUsers();
+        
+        for(int i = 0; i < users.length(); i++) {
+            if (username.equals(users.get(i).getName())) {
+                return true;
+            } 
+        } 
+        return false;
+    }
+    
+    private void login() {
+        String username = usernameField.getText();
+        String password = new String(passwordField.getPassword());
+        
+        if(userExist(username, password)) {
+            ui.showHomepage();
+            return;
+        } else {
+            JOptionPane.showMessageDialog(null, "Invalid username or password!", "Login Failed", JOptionPane.ERROR_MESSAGE);
+            return;
+        }    
+    }
+    
+    private void register() {
+        String username = usernameField.getText();
+        String password = new String(passwordField.getPassword());
+        
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Please enter username and password", "Registration Failed", JOptionPane.ERROR_MESSAGE);
+            return;
         }
-        JOptionPane.showMessageDialog(null, "Invalid username or password!", "Login Failed", JOptionPane.ERROR_MESSAGE);
+        
+        UserFileManager userFile = new UserFileManager(userFilePath);
+        
+        if (usernameExist(username)) {
+            JOptionPane.showMessageDialog(null, "Username Already Exist!", "Registration Failed", JOptionPane.ERROR_MESSAGE);
+        } else {
+            userFile.addUser(userFilePath, username, password);
+            JOptionPane.showMessageDialog(null, "Registration Successful!");
+            
+            usernameField.setText("");
+            passwordField.setText("");
+        }
     }
     
     @Override
@@ -100,12 +143,10 @@ public class LoginUI extends JFrame implements ActionListener{
     
         if (e.getSource() == loginButton) {
             login();
-        }
-    
-        if (e.getSource() == clearButton) {
-            usernameField.setText("");
-            passwordField.setText("");
+        } else if (e.getSource() == registerButton) {
+            register();
         }
     }
+    
     
 }
