@@ -76,7 +76,7 @@ public class LoginUI extends JFrame implements ActionListener{
 
     // Login validation
     private void login() {
-        UserFileManager userFile = new UserFileManager("../input_file/users.txt");
+        UserFileManager userFile = new UserFileManager("input_file/users.txt");
         UserList users = userFile.getUsers();
         
         String username = usernameField.getText();
