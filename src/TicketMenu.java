@@ -57,8 +57,6 @@ public class TicketMenu extends JFrame{
 
         contentPane.add(bottomPanel, BorderLayout.SOUTH);
 
-
-
     }
 }
 
