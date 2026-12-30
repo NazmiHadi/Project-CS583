@@ -1,16 +1,20 @@
-
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 import javax.swing.*;
 import java.awt.*;
 
-public class ExampleLoginUI extends JFrame {
+public class LoginUI extends JFrame implements ActionListener{
 
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JButton loginButton;
     private JButton clearButton;
+    
+    private UI ui;
 
-    public ExampleLoginUI() {
-
+    public LoginUI(UI ui) {
+        this.ui = ui;
+        
         // Frame settings
         setTitle("Login Page");
         setSize(400, 250);
@@ -63,14 +67,8 @@ public class ExampleLoginUI extends JFrame {
         gbc.gridx = 1;
         panel.add(clearButton, gbc);
 
-        // Login button action
-        loginButton.addActionListener(e -> login());
-
-        // Clear button action
-        clearButton.addActionListener(e -> {
-            usernameField.setText("");
-            passwordField.setText("");
-        });
+        loginButton.addActionListener(this);
+        clearButton.addActionListener(this);
 
         add(panel);
         setVisible(true);
@@ -78,25 +76,34 @@ public class ExampleLoginUI extends JFrame {
 
     // Login validation
     private void login() {
-
+        UserFileManager userFile = new UserFileManager("C:/Dev/Project-CS583/input_file/users.txt");
+        UserList users = userFile.getUsers();
+        
         String username = usernameField.getText();
         String password = new String(passwordField.getPassword());
-
-        if (username.equals("admin") && password.equals("1234")) {
-
-            JOptionPane.showMessageDialog(
-                this,
-                "Login Successful!"
-            );
-
-        } else {
-
-            JOptionPane.showMessageDialog(
-                this,
-                "Invalid username or password!",
-                "Login Failed",
-                JOptionPane.ERROR_MESSAGE
-            );
+        
+        boolean notLoggedIn = true;
+        
+        for(int i = 0; i < users.length(); i++) {
+            if (username.equals(users.get(i).getName()) && password.equals(users.get(i).getPassword())) {
+                ui.showHomepage();
+                return;
+            } 
+        }
+        JOptionPane.showMessageDialog(null, "Invalid username or password!", "Login Failed", JOptionPane.ERROR_MESSAGE);
+    }
+    
+    @Override
+    public void actionPerformed(ActionEvent e) {
+    
+        if (e.getSource() == loginButton) {
+            login();
+        }
+    
+        if (e.getSource() == clearButton) {
+            usernameField.setText("");
+            passwordField.setText("");
         }
     }
+    
 }

@@ -18,7 +18,7 @@ public class UserFileManager {
         List inputs = fileManager.readFile();
         for (int i = 0; i < inputs.length(); i++) {
             String[] parts = inputs.get(i).split(";");
-            users.add(new User(parts[0], parts[1], parts[2]));
+            users.add(new User(parts[0], parts[1]));
         }
     }
     

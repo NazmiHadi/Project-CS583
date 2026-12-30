@@ -1,18 +1,19 @@
 public class UI {
-    private ExampleLoginUI loginUI;
+    private LoginUI loginUI;
+    private ExampleHomepageUI homepageUI;
     
     public UI(){
-        this.loginUI = new ExampleLoginUI();
+        this.loginUI = new LoginUI(this);
     }
     
     public void showLogin() {
-        hideAll();
         this.loginUI.setVisible(true);
     }
     
-    public void hideAll() {
-        if(this.loginUI != null){
-            this.loginUI.setVisible(false);
-        }
+    public void showHomepage() {
+        this.loginUI.setVisible(false);
+        
+        this.homepageUI = new ExampleHomepageUI(this);
+        this.homepageUI.setVisible(true);
     }
 }

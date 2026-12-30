@@ -21,7 +21,7 @@ public class FileManager {
             }
             
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("Error reading file");
         }
         return this.inputs;
     }
