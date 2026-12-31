@@ -27,11 +27,21 @@ public class LoginPage extends JFrame implements ActionListener
       JPanel topPanel = new JPanel(new BorderLayout());
       topPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 5, 30));
       
-      JLabel lblImage = new JLabel("F1_Login.jpeg");
+      /*JLabel lblImage = new JLabel("F1_Login.jpeg");
       lblImage.setPreferredSize(new Dimension(400, 140));
       lblImage.setBorder(BorderFactory.createLineBorder(new Color(255,6,0),2));
       lblImage.setFont(new Font("Arial", Font.BOLD, 16));
+      topPanel.add(lblImage, BorderLayout.CENTER);*/
+      ImageIcon rawIcon=new ImageIcon("C:/Users/user/Desktop/OOP Project Sem 3/Project-CS583/F1_Login.jpeg");
+      JLabel lblImage;
+      Image scaleImg=rawIcon.getImage().getScaledInstance(400,140, Image.SCALE_SMOOTH);
+      
+      lblImage=new JLabel(new ImageIcon(scaleImg), SwingConstants.CENTER);
+      lblImage.setFont(new Font("Arial",Font.BOLD,19));
+      lblImage.setPreferredSize(new Dimension(400,140));
+      lblImage.setBorder(BorderFactory.createLineBorder(new Color(255,6,0),2));
       topPanel.add(lblImage, BorderLayout.CENTER);
+      
       add(topPanel, BorderLayout.NORTH);
       
       //Name & Password
@@ -61,10 +71,10 @@ public class LoginPage extends JFrame implements ActionListener
       btnClear.addActionListener(this);
       
       btnRegister = new JButton("Register");
-      btnLogin.setBackground(new Color(225,6,0));
-      btnLogin.setForeground(Color.WHITE);
-      btnLogin.setPreferredSize(new Dimension(100,36));
-      btnLogin.addActionListener(this);
+      btnRegister.setBackground(new Color(225,6,0));
+      btnRegister.setForeground(Color.WHITE);
+      btnRegister.setPreferredSize(new Dimension(100,36));
+      btnRegister.addActionListener(this);
       
       
       buttonPanel.add(btnLogin);
