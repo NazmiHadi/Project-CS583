@@ -33,12 +33,16 @@ public class LoginPage extends JFrame implements ActionListener
       lblImage.setFont(new Font("Arial", Font.BOLD, 16));
       topPanel.add(lblImage, BorderLayout.CENTER);*/
       ImageIcon rawIcon=new ImageIcon("C:/Users/user/Desktop/OOP Project Sem 3/Project-CS583/F1_Login.jpeg");
-      JLabel lblImage;
-      Image scaleImg=rawIcon.getImage().getScaledInstance(400,140, Image.SCALE_SMOOTH);
-      
-      lblImage=new JLabel(new ImageIcon(scaleImg), SwingConstants.CENTER);
-      lblImage.setFont(new Font("Arial",Font.BOLD,19));
-      lblImage.setPreferredSize(new Dimension(400,140));
+      JLabel lblImage = new JLabel() 
+      {
+        @Override
+        protected void paintComponent(Graphics g) 
+        {
+            super.paintComponent(g);
+            g.drawImage(rawIcon.getImage(), 0, 0, getWidth(), getHeight(), this);
+        }
+    };
+        lblImage.setPreferredSize(new Dimension(400,140));
       lblImage.setBorder(BorderFactory.createLineBorder(new Color(255,6,0),2));
       topPanel.add(lblImage, BorderLayout.CENTER);
       
