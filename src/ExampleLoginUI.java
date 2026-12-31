@@ -1,17 +1,22 @@
-
-
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 import javax.swing.*;
 import java.awt.*;
 
-public class ExampleLoginUI extends JFrame {
+public class ExampleLoginUI extends JFrame implements ActionListener{
 
     private JTextField usernameField;
     private JPasswordField passwordField;
     private JButton loginButton;
-    private JButton clearButton;
+    private JButton registerButton;
+    
+    private UI ui;
+    String userFilePath;
 
-    public ExampleLoginUI() {
-
+    public ExampleLoginUI(UI ui, String userFilePath) {
+        this.ui = ui;
+        this.userFilePath = userFilePath;
+        
         // Frame settings
         setTitle("Login Page");
         setSize(400, 250);
@@ -55,49 +60,93 @@ public class ExampleLoginUI extends JFrame {
 
         // Buttons
         loginButton = new JButton("Login");
-        clearButton = new JButton("Clear");
+        registerButton = new JButton("Register");
 
         gbc.gridy = 3;
         gbc.gridx = 0;
         panel.add(loginButton, gbc);
 
         gbc.gridx = 1;
-        panel.add(clearButton, gbc);
+        panel.add(registerButton, gbc);
 
-        // Login button action
-        loginButton.addActionListener(e -> login());
-
-        // Clear button action
-        clearButton.addActionListener(e -> {
-            usernameField.setText("");
-            passwordField.setText("");
-        });
+        loginButton.addActionListener(this);
+        registerButton.addActionListener(this);
 
         add(panel);
         setVisible(true);
     }
-
-    // Login validation
+    
+    private UserList getUsers() {
+        UserFileManager userFile = new UserFileManager(userFilePath);
+        return userFile.getUsers();
+    }
+    
+    private boolean userExist(String username, String password) {
+        UserList users = getUsers();
+        
+        for(int i = 0; i < users.length(); i++) {
+            if (username.equals(users.get(i).getName()) && password.equals(users.get(i).getPassword())) {
+                return true;
+            } 
+        } 
+        return false;
+    }
+    
+    private boolean usernameExist(String username) {
+        UserList users = getUsers();
+        
+        for(int i = 0; i < users.length(); i++) {
+            if (username.equals(users.get(i).getName())) {
+                return true;
+            } 
+        } 
+        return false;
+    }
+    
     private void login() {
-
         String username = usernameField.getText();
         String password = new String(passwordField.getPassword());
-
-        if (username.equals("admin") && password.equals("1234")) {
-
-            JOptionPane.showMessageDialog(
-                this,
-                "Login Successful!"
-            );
-
+        
+        if(userExist(username, password)) {
+            ui.showHomepage();
+            return;
         } else {
-
-            JOptionPane.showMessageDialog(
-                this,
-                "Invalid username or password!",
-                "Login Failed",
-                JOptionPane.ERROR_MESSAGE
-            );
+            JOptionPane.showMessageDialog(null, "Invalid username or password!", "Login Failed", JOptionPane.ERROR_MESSAGE);
+            return;
+        }    
+    }
+    
+    private void register() {
+        String username = usernameField.getText();
+        String password = new String(passwordField.getPassword());
+        
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Please enter username and password", "Registration Failed", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        UserFileManager userFile = new UserFileManager(userFilePath);
+        
+        if (usernameExist(username)) {
+            JOptionPane.showMessageDialog(null, "Username Already Exist!", "Registration Failed", JOptionPane.ERROR_MESSAGE);
+        } else {
+            userFile.addUser(userFilePath, username, password);
+            JOptionPane.showMessageDialog(null, "Registration Successful!");
+            
+            usernameField.setText("");
+            passwordField.setText("");
         }
     }
+    
+    @Override
+    public void actionPerformed(ActionEvent e) {
+    
+        if (e.getSource() == loginButton) {
+            login();
+        } else if (e.getSource() == registerButton) {
+            register();
+        }
+    }
+    
+    
 }

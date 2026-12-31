@@ -2,16 +2,22 @@
 public class User {
     private String name;
     private String password;
-    private String type;
     
-    public User(String name, String password, String type) {
+    public User(String name, String password) {
         this.name = name;
         this.password = password;
-        this.type = type;
+    }
+    
+    public String getName() {
+        return this.name;
+    }
+    
+    public String getPassword() {
+        return this.password;
     }
     
     public String toString() {
         return "Name: " + this.name 
-                + " Type: " + this.type;
+                + " Password: " + this.password;
     }
 }
