@@ -1,8 +1,18 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class TicketMenu extends JFrame{
+
+    private JButton btnPlus, btnMinus;
+
+    private JLabel qtyLabel;
+
+    int ticketQty = 1;
+
     public TicketMenu(){
+
         setTitle("F1 Ticket Menu");
         setSize(400, 600);
         setLocation(750, 200);
@@ -44,9 +54,9 @@ public class TicketMenu extends JFrame{
         infoPanel.add(new JLabel("$200", SwingConstants.CENTER));
 
         JPanel quantityPanel = new JPanel(new FlowLayout());
-        quantityPanel.add(new JButton("-"));
-        quantityPanel.add(new JLabel("1"));
-        quantityPanel.add(new JButton("+"));
+        quantityPanel.add(btnMinus = new JButton("-"));
+        quantityPanel.add(qtyLabel = new JLabel(String.valueOf(ticketQty)));
+        quantityPanel.add(btnPlus = new JButton("+"));
 
         pricePanel.add(infoPanel);
         pricePanel.add(quantityPanel);
@@ -57,6 +67,12 @@ public class TicketMenu extends JFrame{
 
         contentPane.add(bottomPanel, BorderLayout.SOUTH);
 
+    }
+
+    public void actionPerformed(ActionEvent e){
+        if (e.getSource() == btnMinus){
+            
+        }
     }
 }
 

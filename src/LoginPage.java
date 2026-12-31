@@ -32,6 +32,19 @@ public class LoginPage extends JFrame implements ActionListener
       lblImage.setBorder(BorderFactory.createLineBorder(new Color(255,6,0),2));
       lblImage.setFont(new Font("Arial", Font.BOLD, 16));
       topPanel.add(lblImage, BorderLayout.CENTER);*/
+<<<<<<< HEAD
+      ImageIcon rawIcon=new ImageIcon("C:/Users/user/Desktop/OOP Project Sem 3/Project-CS583/F1_Login.jpeg");
+      JLabel lblImage = new JLabel() 
+      {
+        @Override
+        protected void paintComponent(Graphics g) 
+        {
+            super.paintComponent(g);
+            g.drawImage(rawIcon.getImage(), 0, 0, getWidth(), getHeight(), this);
+        }
+    };
+        lblImage.setPreferredSize(new Dimension(400,140));
+=======
       ImageIcon rawIcon=new ImageIcon("..//F1_Login.jpeg");
       JLabel lblImage;
       Image scaleImg=rawIcon.getImage().getScaledInstance(400,140, Image.SCALE_SMOOTH);
@@ -39,6 +52,7 @@ public class LoginPage extends JFrame implements ActionListener
       lblImage=new JLabel(new ImageIcon(scaleImg), SwingConstants.CENTER);
       lblImage.setFont(new Font("Arial",Font.BOLD,19));
       lblImage.setPreferredSize(new Dimension(400,140));
+>>>>>>> d004709059016436d22727e19f3617b874ee0e3c
       lblImage.setBorder(BorderFactory.createLineBorder(new Color(255,6,0),2));
       topPanel.add(lblImage, BorderLayout.CENTER);
       
