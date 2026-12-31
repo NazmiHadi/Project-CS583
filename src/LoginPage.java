@@ -27,7 +27,8 @@ public class LoginPage extends JFrame implements ActionListener
       JPanel topPanel = new JPanel(new BorderLayout());
       topPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 5, 30));
       
-      JLabel lblImage = new JLabel("F1_Login.jpeg");
+      
+      JLabel lblImage = new JLabel("F1_Login.jpg");
       lblImage.setPreferredSize(new Dimension(400, 140));
       lblImage.setBorder(BorderFactory.createLineBorder(new Color(255,6,0),2));
       lblImage.setFont(new Font("Arial", Font.BOLD, 16));
