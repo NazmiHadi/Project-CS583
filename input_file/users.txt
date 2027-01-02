@@ -1,3 +1,6 @@
 admin;123
 12312;41241
 Meow;1234
+juf;1234
+Nami;1234
+farabi;123
