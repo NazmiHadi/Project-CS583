@@ -3,13 +3,22 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class TicketMenu extends JFrame{
+public class TicketMenu extends JFrame implements ActionListener{
 
-    private JButton btnPlus, btnMinus;
+    private Ticket[] tickets = {
+        new Ticket("General Admission", 100),
+        new Ticket("Hillstand", 200),
+        new Ticket("Grandstand", 350),
+        new Ticket("VIP Suite", 1000),
+        new Ticket("Paddock Club", 3000)};
+        
+    private CustomerOrder order = new CustomerOrder(tickets[1]);
+    
+    private JButton btnPlus, btnMinus, btnPurchase;
 
-    private JLabel qtyLabel;
+    private JLabel qtyLabel, nameLabel, priceLabel;
 
-    int ticketQty = 1;
+    private int ticketQty = 1;
 
     public TicketMenu(){
 
@@ -37,11 +46,15 @@ public class TicketMenu extends JFrame{
         bottomPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
 
         JPanel typePanel = new JPanel(new FlowLayout());
-        String[] ticketTypes = {"General Admissions", "Hillstand", "Grandstand", "VIP Suite", "Paddock Club"};
-        JComboBox ticketBox = new JComboBox(ticketTypes);
+        //String[] ticketTypes = {"General Admissions", "Hillstand", "Grandstand", "VIP Suite", "Paddock Club"};
+        //JComboBox ticketBox = new JComboBox(ticketTypes);
+        JComboBox ticketBox = new JComboBox();
+        for (Ticket t : tickets) {
+            ticketBox.addItem(t.getTicketName());
+        }
+        
         typePanel.add(new JLabel("Type of ticket:"));
         typePanel.add(ticketBox);
-
         bottomPanel.add(typePanel);
 
         ticketBox.setSelectedIndex(1);
@@ -66,13 +79,31 @@ public class TicketMenu extends JFrame{
         bottomPanel.add(getButton);
 
         contentPane.add(bottomPanel, BorderLayout.SOUTH);
+        
+        btnMinus.addActionListener(this);
+        btnPlus.addActionListener(this);
+        
+        updateScreen();
+        
 
     }
 
     public void actionPerformed(ActionEvent e){
         if (e.getSource() == btnMinus){
-            
+            if(order.getTicketQty() > 1){
+                order.decTicket();
+            }
         }
+        
+        if (e.getSource() == btnPlus){
+            order.incTicket();
+        }
+        
+        updateScreen();
+    }
+    
+    private void updateScreen(){
+        qtyLabel.setText("" + order.getTicketQty());
     }
 }
 
