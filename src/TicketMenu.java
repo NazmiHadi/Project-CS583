@@ -16,9 +16,9 @@ public class TicketMenu extends JFrame implements ActionListener{
     
     private JButton btnPlus, btnMinus, btnPurchase;
 
-    private JLabel qtyLabel, nameLabel, priceLabel;
-
-    private int ticketQty = 1;
+    private JLabel qtyLabel, nameLabel, priceLabel, trackLabel;
+    
+    private JComboBox ticketBox;
 
     public TicketMenu(){
 
@@ -37,9 +37,8 @@ public class TicketMenu extends JFrame implements ActionListener{
         contentPane.add(titleLabel, BorderLayout.NORTH);
 
         //Gambar
-        ImageIcon icon = new ImageIcon("../track.png");
-        Image scaled = icon.getImage().getScaledInstance(350, 200, Image.SCALE_SMOOTH);
-        JLabel trackLabel = new JLabel(new ImageIcon(scaled));
+        trackLabel = new JLabel();
+        trackLabel.setHorizontalAlignment(SwingConstants.CENTER);
         contentPane.add(trackLabel, BorderLayout.CENTER);
 
         JPanel bottomPanel = new JPanel(new GridLayout(3, 1, 10, 10));
@@ -48,7 +47,7 @@ public class TicketMenu extends JFrame implements ActionListener{
         JPanel typePanel = new JPanel(new FlowLayout());
         //String[] ticketTypes = {"General Admissions", "Hillstand", "Grandstand", "VIP Suite", "Paddock Club"};
         //JComboBox ticketBox = new JComboBox(ticketTypes);
-        JComboBox ticketBox = new JComboBox();
+        ticketBox = new JComboBox();
         for (Ticket t : tickets) {
             ticketBox.addItem(t.getTicketName());
         }
@@ -63,23 +62,27 @@ public class TicketMenu extends JFrame implements ActionListener{
         pricePanel.setBorder(BorderFactory.createLineBorder(Color.BLUE));
 
         JPanel infoPanel = new JPanel(new GridLayout(2, 1));
-        infoPanel.add(new JLabel("Hillstand", SwingConstants.CENTER));
-        infoPanel.add(new JLabel("$200", SwingConstants.CENTER));
+        nameLabel = new JLabel("", SwingConstants.CENTER);
+        priceLabel = new JLabel("", SwingConstants.CENTER);
+        infoPanel.add(nameLabel);
+        infoPanel.add(priceLabel);
 
         JPanel quantityPanel = new JPanel(new FlowLayout());
         quantityPanel.add(btnMinus = new JButton("-"));
-        quantityPanel.add(qtyLabel = new JLabel(String.valueOf(ticketQty)));
+        quantityPanel.add(qtyLabel = new JLabel());
         quantityPanel.add(btnPlus = new JButton("+"));
 
         pricePanel.add(infoPanel);
         pricePanel.add(quantityPanel);
         bottomPanel.add(pricePanel);
 
-        JButton getButton = new JButton("Check Out");
-        bottomPanel.add(getButton);
+        btnPurchase = new JButton("Check Out");
+        bottomPanel.add(btnPurchase);
 
         contentPane.add(bottomPanel, BorderLayout.SOUTH);
         
+        btnPurchase.addActionListener(this);
+        ticketBox.addActionListener(this);
         btnMinus.addActionListener(this);
         btnPlus.addActionListener(this);
         
@@ -89,6 +92,10 @@ public class TicketMenu extends JFrame implements ActionListener{
     }
 
     public void actionPerformed(ActionEvent e){
+        if (e.getSource() == ticketBox){
+            order.setTicket(tickets[ticketBox.getSelectedIndex()]);
+        }
+        
         if (e.getSource() == btnMinus){
             if(order.getTicketQty() > 1){
                 order.decTicket();
@@ -99,11 +106,26 @@ public class TicketMenu extends JFrame implements ActionListener{
             order.incTicket();
         }
         
+        if(e.getSource() == btnPurchase){
+            
+        }
+        
         updateScreen();
     }
     
+    
+    
     private void updateScreen(){
+        priceLabel.setText("$" + order.getTicket().getTicketPrice());
+        nameLabel.setText(order.getTicket().getTicketName());
         qtyLabel.setText("" + order.getTicketQty());
+        
+        double total = order.getTicket().getTicketPrice() * order.getTicketQty();
+        btnPurchase.setText("$" + total + " - Check Out");
+        
+        ImageIcon icon = new ImageIcon("../ticket" + ticketBox.getSelectedIndex() + ".png");
+        Image scaled = icon.getImage().getScaledInstance(350, 200, Image.SCALE_SMOOTH);
+        trackLabel.setIcon(new ImageIcon(scaled));
     }
 }
 

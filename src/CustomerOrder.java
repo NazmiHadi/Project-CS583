@@ -15,7 +15,7 @@ public class CustomerOrder {
     }
     
     public void decTicket(){
-            ticketQty--;
+        ticketQty--;
     }
     public void incTicket(){
         ticketQty++;

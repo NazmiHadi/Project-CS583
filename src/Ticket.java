@@ -3,8 +3,8 @@ public class Ticket {
     private double ticketPrice;
 
     public Ticket(String ticketName, double ticketPrice){
-            this.ticketName = ticketName;
-            this.ticketPrice = ticketPrice;
+        this.ticketName = ticketName;
+        this.ticketPrice = ticketPrice;
     }
 
     public String getTicketName(){
