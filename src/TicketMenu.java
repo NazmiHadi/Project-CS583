@@ -16,16 +16,19 @@ public class TicketMenu extends JFrame implements ActionListener{
     
     private JButton btnPlus, btnMinus, btnPurchase;
 
-    private JLabel qtyLabel, nameLabel, priceLabel, trackLabel;
+    private JLabel qtyLabel, nameLabel, priceLabel, trackLabel, limitLabel, infoLabel;
+    
+    private JPanel bottomPanel;
     
     private JComboBox ticketBox;
 
     public TicketMenu(){
 
         setTitle("F1 Ticket Menu");
-        setSize(400, 600);
+        setSize(1080, 720);
         setLocation(750, 200);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+        getContentPane().setBackground(Color.BLACK);
 
         Container contentPane = getContentPane();
         contentPane.setLayout(new BorderLayout(10, 10));
@@ -41,8 +44,12 @@ public class TicketMenu extends JFrame implements ActionListener{
         trackLabel.setHorizontalAlignment(SwingConstants.CENTER);
         contentPane.add(trackLabel, BorderLayout.CENTER);
 
-        JPanel bottomPanel = new JPanel(new GridLayout(3, 1, 10, 10));
+        bottomPanel = new JPanel(new GridLayout(0, 1, 10, 10));
         bottomPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
+        bottomPanel.setBackground(Color.BLACK);
+        
+        infoLabel = new JLabel("", SwingConstants.CENTER);
+        bottomPanel.add(infoLabel);
 
         JPanel typePanel = new JPanel(new FlowLayout());
         //String[] ticketTypes = {"General Admissions", "Hillstand", "Grandstand", "VIP Suite", "Paddock Club"};
@@ -61,16 +68,16 @@ public class TicketMenu extends JFrame implements ActionListener{
         JPanel pricePanel = new JPanel(new GridLayout(1, 2));
         pricePanel.setBorder(BorderFactory.createLineBorder(Color.BLUE));
 
-        JPanel infoPanel = new JPanel(new GridLayout(2, 1));
-        nameLabel = new JLabel("", SwingConstants.CENTER);
+        JPanel infoPanel = new JPanel(new GridLayout(1, 1));
         priceLabel = new JLabel("", SwingConstants.CENTER);
-        infoPanel.add(nameLabel);
         infoPanel.add(priceLabel);
 
         JPanel quantityPanel = new JPanel(new FlowLayout());
         quantityPanel.add(btnMinus = new JButton("-"));
         quantityPanel.add(qtyLabel = new JLabel());
         quantityPanel.add(btnPlus = new JButton("+"));
+        
+        limitLabel = new JLabel("", SwingConstants.LEFT);
 
         pricePanel.add(infoPanel);
         pricePanel.add(quantityPanel);
@@ -94,6 +101,7 @@ public class TicketMenu extends JFrame implements ActionListener{
     public void actionPerformed(ActionEvent e){
         if (e.getSource() == ticketBox){
             order.setTicket(tickets[ticketBox.getSelectedIndex()]);
+            order.setTicketQty(1);
         }
         
         if (e.getSource() == btnMinus){
@@ -103,7 +111,8 @@ public class TicketMenu extends JFrame implements ActionListener{
         }
         
         if (e.getSource() == btnPlus){
-            order.incTicket();
+            if(order.getTicketQty() < 10)
+                order.incTicket();
         }
         
         if(e.getSource() == btnPurchase){
@@ -117,15 +126,37 @@ public class TicketMenu extends JFrame implements ActionListener{
     
     private void updateScreen(){
         priceLabel.setText("$" + order.getTicket().getTicketPrice());
-        nameLabel.setText(order.getTicket().getTicketName());
         qtyLabel.setText("" + order.getTicketQty());
         
         double total = order.getTicket().getTicketPrice() * order.getTicketQty();
         btnPurchase.setText("$" + total + " - Check Out");
         
         ImageIcon icon = new ImageIcon("../ticket" + ticketBox.getSelectedIndex() + ".png");
-        Image scaled = icon.getImage().getScaledInstance(350, 200, Image.SCALE_SMOOTH);
+        Image scaled = icon.getImage().getScaledInstance(700, 400, Image.SCALE_SMOOTH);
         trackLabel.setIcon(new ImageIcon(scaled));
+        
+        String info[] = {
+            "Open areas, no reserved seat",
+            "Grassy hill overlooking the track",
+            "Reserved seat in a stand",
+            "Private viewing area with food and drinks",
+            "Premium hospitality above the pits"
+        };
+        
+        infoLabel.setText(info[ticketBox.getSelectedIndex()]);
+        infoLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+        infoLabel.setForeground(Color.WHITE);  
+        
+        if (order.getTicketQty() >= 10) {
+            limitLabel.setText("*You can only purchase a maximum of 10 tickets");
+            limitLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+            limitLabel.setForeground(Color.RED);
+            bottomPanel.add(limitLabel, 2);
+        } else {
+            bottomPanel.remove(limitLabel);
+        }
+        bottomPanel.revalidate();
+        bottomPanel.repaint();
     }
 }
 
