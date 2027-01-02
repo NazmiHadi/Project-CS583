@@ -37,7 +37,7 @@ public class TicketMenu extends JFrame implements ActionListener{
         contentPane.add(titleLabel, BorderLayout.NORTH);
 
         //Gambar
-        ImageIcon icon = new ImageIcon("track.png");
+        ImageIcon icon = new ImageIcon("../track.png");
         Image scaled = icon.getImage().getScaledInstance(350, 200, Image.SCALE_SMOOTH);
         JLabel trackLabel = new JLabel(new ImageIcon(scaled));
         contentPane.add(trackLabel, BorderLayout.CENTER);
