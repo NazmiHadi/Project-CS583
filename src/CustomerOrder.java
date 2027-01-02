@@ -1,23 +1,29 @@
 public class CustomerOrder {
-    private String selectedTicket;
-    private int ticketQty;
+    private Ticket ticket;
+    private int ticketQty = 1;
 
-    public CustomerOrder(String selectedTicket, int ticketQty){
-        this.selectedTicket = selectedTicket;
-        this.ticketQty = ticketQty;
+    public CustomerOrder(Ticket ticket){
+        this.ticket = ticket;
     }
 
     //setter
-    public void setSelectedTicket(String selectedTicket){
-        this.selectedTicket = selectedTicket;
+    public void setTicket(Ticket ticket){
+        this.ticket = ticket;
     }
     public void setTicketQty(int ticketQty){
         this.ticketQty = ticketQty;
     }
+    
+    public void decTicket(){
+        ticketQty--;
+    }
+    public void incTicket(){
+        ticketQty++;
+    }
 
     //getter
-    public String getSelectedTicket(){
-        return selectedTicket;
+    public Ticket getTicket(){
+        return ticket;
     }
     public int getTicketQty(){
         return ticketQty;
